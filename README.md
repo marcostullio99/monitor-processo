@@ -1,3 +1,5 @@
+> **Nota:** este projeto de estudo evoluiu para o [`pharma-anomaly-monitor`](https://github.com/marcostullio99/pharma-anomaly-monitor), que inclui testes automatizados e integracao continua (CI). Este repositorio fica mantido como registro da versao original (v0.1).
+
 # Monitor de Processo com Detecção de Anomalias
 
 Projeto de estudo que junta **automação industrial** e **Python**: monitorar a temperatura de um biorreator (processo farmacêutico) e detectar automaticamente leituras fora do padrão.
