@@ -12,13 +12,22 @@ Projeto de estudo que junta **automação industrial** e **Python**: monitorar a
 3. Marca como anomalia tudo que sai dos limites
 4. Gera um relatório no terminal e um gráfico
 
-## Como rodar
+## Como reproduzir a v0.1
+
+Na raiz do repositório, instale o Matplotlib e crie uma pasta separada para os arquivos gerados.
+
 ```bash
-pip install matplotlib
-python monitor.py
+python -m pip install matplotlib
+mkdir reproducao
+cd reproducao
+python ../monitor.py
 ```
 
-## Próximos passos
+O programa lê `dados_biorreator.csv` na pasta atual. Se o arquivo estiver ausente, gera 288 leituras simuladas. Para usar a amostra do repositório, copie `dados_biorreator.csv` para `reproducao` antes de executar o programa. O CSV usa o cabeçalho `timestamp,temperatura`, com horários no formato `AAAA-MM-DD HH:MM` e ponto decimal na temperatura.
+
+Cada execução grava `grafico_monitor.png` na pasta atual e substitui qualquer PNG com esse nome. Executar em `reproducao` preserva o gráfico versionado na raiz.
+
+## Ideias registradas na v0.1
 - [ ] Ler dados de mais variáveis (pressão, pH, oxigênio dissolvido)
 - [ ] Alertas em tempo real
 - [ ] API com Django para consultar o histórico
