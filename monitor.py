@@ -44,10 +44,13 @@ def ler_dados(caminho):
         with open(caminho, encoding="utf-8") as f:
             for linha in csv.DictReader(f):
                 try:
-                    horarios.append(datetime.strptime(linha["timestamp"], "%Y-%m-%d %H:%M"))
-                    temperaturas.append(float(linha["temperatura"]))
-                except (ValueError, KeyError):
+                    horario = datetime.strptime(linha["timestamp"], "%Y-%m-%d %H:%M")
+                    temperatura = float(linha["temperatura"])
+                except (KeyError, TypeError, ValueError):
                     print(f"Linha ignorada (dado inválido): {linha}")
+                    continue
+                horarios.append(horario)
+                temperaturas.append(temperatura)
     except FileNotFoundError:
         print(f"Arquivo '{caminho}' não encontrado. Gerando dados simulados...")
         gerar_dados_simulados(caminho)
