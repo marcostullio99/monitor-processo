@@ -12,6 +12,7 @@ Etapas:
 import csv
 import random
 import statistics
+import sys
 from datetime import datetime, timedelta
 
 import matplotlib.dates as mdates
@@ -94,9 +95,18 @@ def plotar(horarios, valores, media, lic, lsc, anomalias):
     print("Gráfico salvo em grafico_monitor.png")
 
 
-def main():
+def main() -> int:
     horarios, temperaturas = ler_dados(ARQUIVO_DADOS)
-    media, lic, lsc = calcular_limites(temperaturas)
+    try:
+        media, lic, lsc = calcular_limites(temperaturas)
+    except statistics.StatisticsError:
+        print(
+            "O cálculo precisa de pelo menos duas leituras válidas após excluir os pontos extremos. "
+            f"O total de leituras válidas no CSV foi {len(temperaturas)}.",
+            file=sys.stderr,
+        )
+        return 1
+
     anomalias = detectar_anomalias(horarios, temperaturas, lic, lsc)
 
     print(f"\nLeituras analisadas: {len(temperaturas)}")
@@ -106,7 +116,8 @@ def main():
         print(f"  ⚠ {h:%H:%M} -> {v:.2f} °C")
 
     plotar(horarios, temperaturas, media, lic, lsc, anomalias)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
